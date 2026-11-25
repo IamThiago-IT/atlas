@@ -1,0 +1,23 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "main": ".open-next/worker.js",
+  "name": "atlas",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "directory": ".open-next/assets",
+    "binding": "ASSETS"
+  },
+  "services": [
+    {
+      // Self-reference binding used by the adapter (cache revalidation, image work)
+      // The service must match the worker "name" above
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "atlas"
+    }
+  ],
+  "images": {
+    // Enables next/image optimization through Cloudflare Images
+    "binding": "IMAGES"
+  }
+}
