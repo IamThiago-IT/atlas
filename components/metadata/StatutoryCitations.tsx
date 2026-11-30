@@ -1,10 +1,6 @@
-const citations = [
-  { name: "Const. Fed. Art. 5º LXXIX", type: "Fundamental Right" },
-  { name: "Marco Civil (Lei 12.965)", type: "Internet Rights" },
-  { name: "Código do Consumidor (CDC)", type: "Consumer Privacy" },
-];
+import type { Law } from "@/lib/laws";
 
-export function StatutoryCitations() {
+export function StatutoryCitations({ law }: { law: Law }) {
   return (
     <section className="mt-6">
       <h2 className="text-[10px] font-semibold uppercase leading-3 tracking-[0.5px] text-muted">
@@ -12,7 +8,7 @@ export function StatutoryCitations() {
       </h2>
 
       <ul className="mt-3">
-        {citations.map((citation) => (
+        {law.citations.map((citation) => (
           <li
             key={citation.name}
             className="flex items-baseline justify-between gap-2 py-1 text-[12px] leading-[14px]"

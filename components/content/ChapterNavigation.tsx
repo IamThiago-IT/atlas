@@ -1,27 +1,6 @@
-const chapters = [
-  { number: "01", title: "General Provisions", range: "1–6" },
-  { number: "02", title: "Processing of Personal Data", range: "7–16" },
-  {
-    number: "03",
-    title: "Rights of Data Subjects",
-    range: "17–22",
-    active: true,
-  },
-  { number: "04", title: "Public Administration", range: "23–32" },
-  { number: "05", title: "International Data Transfers", range: "33–36" },
-  { number: "06", title: "Security & Data Breaches", range: "46–51" },
-  { number: "07", title: "Sanctions & Enforcement", range: "52–54" },
-  { number: "08", title: "National Authority (ANPD)", range: "55–65" },
-];
+import type { Law } from "@/lib/laws";
 
-const definitions = [
-  "Controller",
-  "Processor",
-  "DPO / Encarregado",
-  "RIPD (DPIA)",
-];
-
-export function ChapterNavigation() {
+export function ChapterNavigation({ law }: { law: Law }) {
   return (
     <aside className="scroll-slim hidden h-full min-h-0 overflow-y-auto border-r border-line/60 bg-canvas px-3 pt-3 lg:block">
       <div className="flex items-center justify-between gap-2">
@@ -29,13 +8,13 @@ export function ChapterNavigation() {
           Structure / Chapters
         </h2>
         <span className="font-mono text-[10px] leading-[14px] text-muted">
-          65 ARTS
+          {law.artCount} ARTS
         </span>
       </div>
 
       <nav aria-label="Statutory outline" className="mt-2 pb-4">
         <ul className="space-y-0.5">
-          {chapters.map((chapter) => (
+          {law.chapters.map((chapter) => (
             <li key={chapter.number}>
               <a
                 href="#"
@@ -74,10 +53,10 @@ export function ChapterNavigation() {
           Quick Definitions
         </h2>
         <div className="mt-2 flex flex-wrap gap-1">
-          {definitions.map((definition) => (
+          {law.definitions.map((definition) => (
             <span
               key={definition}
-              className="rounded-[2px] bg-chip px-1.5 py-0.5 font-mono text-[11px] leading-5 text-ink-soft"
+              className="rounded-[2px] bg-chip px-1.5 py-0.5 font-mono text-[11px] leading-[18px] text-ink-soft"
             >
               {definition}
             </span>

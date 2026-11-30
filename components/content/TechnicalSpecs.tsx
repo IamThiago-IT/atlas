@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Clock, Scale, TriangleAlert, UserCheck } from "lucide-react";
+import type { Law, StatutorySpec } from "@/lib/laws";
 
 interface SpecCardProps {
   label: ReactNode;
@@ -32,9 +33,23 @@ function SpecCard({ label, icon, value, body, footer }: SpecCardProps) {
   );
 }
 
-const mono = "font-mono text-[11px] font-medium text-ink";
+function SpecIcon({ id }: { id: string }) {
+  const className = "size-3.5 text-muted";
+  switch (id) {
+    case "response-timeframe":
+      return <Clock className={className} strokeWidth={1.5} />;
+    case "incident-notification":
+      return <TriangleAlert className={className} strokeWidth={1.5} />;
+    case "dpo":
+      return <UserCheck className={className} strokeWidth={1.5} />;
+    case "sanction-ceiling":
+      return <Scale className={className} strokeWidth={1.5} />;
+    default:
+      return <Clock className={className} strokeWidth={1.5} />;
+  }
+}
 
-export function TechnicalSpecs() {
+export function TechnicalSpecs({ law }: { law: Law }) {
   return (
     <section className="flex flex-col gap-3 pt-4">
       <h2 className="text-[16px] font-semibold leading-[22px] tracking-[-0.4px] text-ink">
@@ -42,119 +57,22 @@ export function TechnicalSpecs() {
       </h2>
 
       <div className="grid gap-4 md:grid-cols-2">
-        <SpecCard
-          label={
-            <>
-              Response Timeframe
-              <br />
-              Parameter
-            </>
-          }
-          icon={<Clock className="size-3.5" strokeWidth={1.5} />}
-          value="Immediate / 15 Days"
-          body={
-            <>
-              Art. 19 dictates an immediate simplified status response, or an
-              exhaustive, structurally certified declaration provided within a
-              maximum window of{" "}
-              <span className={mono}>15 calendar days</span>.
-            </>
-          }
-          footer={
-            <>
-              Method: Electronic or
-              <br />
-              Physical
-            </>
-          }
-        />
-
-        <SpecCard
-          label={
-            <>
-              Incident Notification
-              <br />
-              SLA
-            </>
-          }
-          icon={<TriangleAlert className="size-3.5" strokeWidth={1.5} />}
-          value="3 Business Days"
-          body={
-            <>
-              Consolidated benchmark: Notification to the ANPD and data subjects
-              required in a &quot;reasonable timeframe&quot;, standardized to{" "}
-              <span className={mono}>3 business days</span> pursuant to ANPD
-              Res. CD/ANPD nº 15/2024.
-            </>
-          }
-          footer={
-            <>
-              Applies: Security
-              <br />
-              Incidents &gt; Risk Threshold
-            </>
-          }
-        />
-
-        <SpecCard
-          label={
-            <>
-              DPO / Encarregado
-              <br />
-              Architecture
-            </>
-          }
-          icon={<UserCheck className="size-3.5" strokeWidth={1.5} />}
-          value="Mandatory (Art. 41)"
-          body={
-            <>
-              General controllers must appoint a DPO and publicly display
-              contact coordinates. Simplified exemptions apply to designated
-              small-market entities (Startups / Microenterprises) under Res.
-              CD/ANPD nº 2/2022.
-            </>
-          }
-          footer={
-            <>
-              Scope: Publicly indexable
-              <br />
-              registry
-            </>
-          }
-        />
-
-        <SpecCard
-          label={
-            <>
-              Sanction Ceiling (Art.
-              <br />
-              52)
-            </>
-          }
-          icon={<Scale className="size-3.5" strokeWidth={1.5} />}
-          value={
-            <>
-              2% Revenue / Max
-              <br />
-              R$ 50M
-            </>
-          }
-          body={
-            <>
-              Fines of up to <span className={mono}>2.0%</span> of corporate
-              group gross billings in Brazil in the preceding financial year,
-              capped at <span className={mono}>R$ 50,000,000</span> per single
-              statutory infringement.
-            </>
-          }
-          footer={
-            <>
-              Remedies: Daily fine +
-              <br />
-              Database suspension
-            </>
-          }
-        />
+        {law.specs.map((spec: StatutorySpec) => (
+          <SpecCard
+            key={spec.id}
+            label={
+              <span className="whitespace-pre-line">{spec.label}</span>
+            }
+            icon={<SpecIcon id={spec.id} />}
+            value={
+              <span className="whitespace-pre-line">{spec.value}</span>
+            }
+            body={spec.body}
+            footer={
+              <span className="whitespace-pre-line">{spec.footer}</span>
+            }
+          />
+        ))}
       </div>
     </section>
   );

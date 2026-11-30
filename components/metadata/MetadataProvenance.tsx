@@ -1,6 +1,8 @@
-const URN = "urn:lex:br:federal:lei:2018-08-14;13709";
+import type { Law } from "@/lib/laws";
 
-export function MetadataProvenance() {
+export function MetadataProvenance({ law }: { law: Law }) {
+  const urn = `urn:lex:br:federal:lei:${law.leiDate};${law.leiNumber}`;
+
   return (
     <section>
       <h2 className="text-[10px] font-semibold uppercase leading-3 tracking-[0.5px] text-muted">
@@ -14,7 +16,7 @@ export function MetadataProvenance() {
             Diário Oficial da União (DOU)
           </p>
           <p className="font-mono text-[10px] leading-[14px] text-muted">
-            Gazette Issue 157, Section 1
+            {law.gazette}
           </p>
         </div>
 
@@ -23,7 +25,7 @@ export function MetadataProvenance() {
             Canonical Registry ID (URN)
           </p>
           <p className="mt-0.5 break-all font-mono text-[11px] leading-[13.75px] text-brand">
-            {URN}
+            {urn}
           </p>
         </div>
 
@@ -37,7 +39,7 @@ export function MetadataProvenance() {
                 Last verified
               </dt>
               <dd className="font-mono text-[11px] leading-[14px] text-ink">
-                17 Sep 2026
+                {law.lastVerified}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-2">
@@ -45,7 +47,7 @@ export function MetadataProvenance() {
                 Cryptographic Sig
               </dt>
               <dd className="font-mono text-[11px] leading-[14px] text-ok">
-                VALID
+                {law.signatureStatus.toUpperCase()}
               </dd>
             </div>
           </dl>

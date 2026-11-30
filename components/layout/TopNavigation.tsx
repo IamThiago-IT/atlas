@@ -1,24 +1,32 @@
-import { FileText, GitCompareArrows, Globe, Share2 } from "lucide-react";
+"use client";
 
-export function TopNavigation() {
+import Link from "next/link";
+import { FileText, GitCompareArrows, Globe, Share2 } from "lucide-react";
+import { ShareButton } from "@/components/ui/ShareButton";
+import type { Law } from "@/lib/laws";
+
+export function TopNavigation({ law }: { law: Law }) {
   return (
     <header className="flex h-[33px] shrink-0 items-center justify-between gap-4 border-b border-line/70 bg-white px-4">
       <nav
         aria-label="Breadcrumb"
         className="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[12px] leading-[18px] text-ink-soft"
       >
-        <a href="#" className="transition-colors hover:text-brand">
+        <Link href="/" className="transition-colors hover:text-brand">
           Countries
-        </a>
+        </Link>
         <span className="text-line">/</span>
-        <a href="#" className="flex items-center gap-1 transition-colors hover:text-brand">
-          Brazil
-          <span aria-label="Brazil" className="text-[10px] leading-none">
+        <span className="text-ink-soft">Brazil</span>
+        <span className="text-line">/</span>
+        <Link
+          href={`/${law.slug}`}
+          className="flex items-center gap-1 transition-colors hover:text-brand"
+        >
+          {law.shortName}
+          <span aria-label={law.shortName} className="text-[10px] leading-none">
             🇧🇷
           </span>
-        </a>
-        <span className="text-line">/</span>
-        <span className="font-medium text-ink">LGPD (Lei 13.709/18)</span>
+        </Link>
       </nav>
 
       <div className="flex shrink-0 items-center gap-2">
@@ -48,13 +56,7 @@ export function TopNavigation() {
           Raw Legal Text
         </button>
 
-        <button
-          type="button"
-          aria-label="Share this document"
-          className="flex size-8 items-center justify-center rounded-[2px] border border-line/80 bg-white text-ink-soft transition-colors hover:bg-chip/60"
-        >
-          <Share2 className="size-3" strokeWidth={1.75} />
-        </button>
+        <ShareButton />
       </div>
     </header>
   );

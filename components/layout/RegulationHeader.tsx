@@ -1,43 +1,41 @@
-const specification = [
-  {
-    label: "Effective Date",
-    value: "Aug 2020 / Sanctions Aug 2021",
-  },
-  {
-    label: "Supervisory Authority",
-    value: "ANPD (Autoridade Nacional)",
-  },
-  {
-    label: "Territory",
-    value: "Federative Republic of Brazil",
-  },
-  {
-    label: "Territorial Scope",
-    value: "Extraterritorial (Art. 3º)",
-    accent: true,
-  },
-];
+import type { Law } from "@/lib/laws";
 
-const HASH =
-  "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+export function RegulationHeader({ law }: { law: Law }) {
+  const specification = [
+    {
+      label: "Effective Date",
+      value: law.effectiveDate,
+    },
+    {
+      label: "Supervisory Authority",
+      value: law.authority,
+    },
+    {
+      label: "Territory",
+      value: law.territory,
+    },
+    {
+      label: "Territorial Scope",
+      value: law.territorialScope,
+      accent: true,
+    },
+  ];
 
-export function RegulationHeader() {
   return (
     <section className="shrink-0 border-b border-line/60 bg-white px-6 pb-5 pt-5">
       <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1">
           <h1 className="text-[20px] font-semibold leading-[26px] tracking-[-0.5px] text-ink">
-            LGPD — Lei Geral de Proteção de Dados
+            {law.name}
           </h1>
 
           <div className="mt-1 flex flex-wrap items-start gap-x-2 gap-y-1.5">
             <span className="max-w-[384px] rounded-[2px] border border-line bg-badge px-2 py-[3px] text-[11px] leading-[14px] text-ink-soft">
-              Lei nº 13.709/2018 (Consolidada com Emenda Res. CD/ANPD nº
-              19/2024)
+              {law.leiCitation}
             </span>
             <p className="flex max-w-[430px] flex-col font-mono text-[10px] leading-[14px] text-muted">
               <span className="text-ink-soft">SHA256:</span>
-              <span className="whitespace-nowrap">{HASH}</span>
+              <span className="whitespace-nowrap">{law.sha256}</span>
             </p>
           </div>
         </div>
@@ -45,11 +43,11 @@ export function RegulationHeader() {
         <div className="flex shrink-0 items-start gap-5 pt-0.5">
           <span className="flex items-center gap-1.5 rounded-[2px] border border-line bg-chip px-[9px] py-[3px] font-mono text-[10px] leading-4 text-ink-soft">
             <span className="size-1.5 rounded-full bg-ok" />
-            ACTIVE
+            {law.status.toUpperCase()}
           </span>
           <span className="flex w-20 flex-col text-[10px] leading-4 text-muted">
             <span>Version:</span>
-            <span className="text-[11px] text-ink-soft">2024.3</span>
+            <span className="text-[11px] text-ink-soft">{law.version}</span>
           </span>
         </div>
       </div>

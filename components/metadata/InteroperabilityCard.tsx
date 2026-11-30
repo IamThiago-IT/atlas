@@ -1,6 +1,9 @@
 import { Link2 } from "lucide-react";
+import type { Law } from "@/lib/laws";
 
-export function InteroperabilityCard() {
+export function InteroperabilityCard({ law }: { law: Law }) {
+  const interop = law.interop;
+
   return (
     <section className="mt-6">
       <h2 className="text-[10px] font-semibold uppercase leading-3 tracking-[0.5px] text-muted">
@@ -10,16 +13,15 @@ export function InteroperabilityCard() {
       <div className="mt-3 rounded-[2px] border border-line/70 bg-white p-[13px]">
         <div className="flex items-center justify-between gap-2">
           <h3 className="text-[13px] font-semibold leading-[18px] text-ink">
-            EU Adequacy Decision
+            {interop.title}
           </h3>
-          <span className="rounded-[2px] bg-chip px-1.5 py-0.5 text-[10px] leading-5 text-muted">
-            Pending
+          <span className="rounded-[2px] bg-chip px-1.5 py-0.5 text-[10px] leading-[18px] text-muted">
+            {interop.status}
           </span>
         </div>
 
         <p className="mt-2 text-[12px] leading-[18px] text-ink-soft">
-          Standard Contractual Clauses (CPCs) ANPD aligned under Res. CD/ANPD nº
-          19/2024, facilitating cross-border equivalence.
+          {interop.note}
         </p>
 
         <a

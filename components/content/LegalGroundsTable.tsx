@@ -1,71 +1,8 @@
-interface Ground {
-  numeral: string;
-  basis: string;
-  prerequisite: string;
-  gdpr: string;
-}
-
-const grounds: Ground[] = [
-  {
-    numeral: "I",
-    basis: "Consent (Consentimento)",
-    prerequisite:
-      "Free, informed, unambiguous, and for a specified purpose.",
-    gdpr: "Art. 6(1)(a)",
-  },
-  {
-    numeral: "II",
-    basis: "Legal or Regulatory Obligation",
-    prerequisite:
-      "Strict compliance with Brazilian federal, state, or municipal law.",
-    gdpr: "Art. 6(1)(c)",
-  },
-  {
-    numeral: "III",
-    basis: "Public Administration Directives",
-    prerequisite:
-      "Execution of public policies provided in statutory enactments.",
-    gdpr: "Art. 6(1)(e)",
-  },
-  {
-    numeral: "IV",
-    basis: "Research Entities (Estudos)",
-    prerequisite: "Anonymization mandated whenever operationally feasible.",
-    gdpr: "Art. 89",
-  },
-  {
-    numeral: "V",
-    basis: "Contract Performance",
-    prerequisite:
-      "Direct execution of contract or pre-contractual steps requested.",
-    gdpr: "Art. 6(1)(b)",
-  },
-  {
-    numeral: "VI",
-    basis: "Defense in Judicial/Arbitral Proceedings",
-    prerequisite:
-      "Exercise of constitutional rights in administrative or arbitral litigation.",
-    gdpr: "Art. 9(2)(f)",
-  },
-  {
-    numeral: "IX",
-    basis: "Legitimate Interest (Legítimo Interesse)",
-    prerequisite:
-      "LIA documentation required; subject to fundamental rights balancing test.",
-    gdpr: "Art. 6(1)(f)",
-  },
-  {
-    numeral: "X",
-    basis: "Credit Protection (Proteção do Crédito)",
-    prerequisite:
-      "Specific Brazilian statutory base pursuant to financial solvency code.",
-    gdpr: "Sui Generis",
-  },
-];
+import type { Law } from "@/lib/laws";
 
 const columns = "grid-cols-[48px_132px_138px_minmax(0,1fr)]";
 
-export function LegalGroundsTable() {
+export function LegalGroundsTable({ law }: { law: Law }) {
   return (
     <section className="flex flex-col gap-3 border-t border-line/60 pt-[9px]">
       <div className="flex items-start justify-between gap-3">
@@ -73,7 +10,7 @@ export function LegalGroundsTable() {
           Statutory Grounds Matrix (Art. 7 Taxonomy)
         </h2>
         <p className="shrink-0 whitespace-pre-line text-right font-mono text-[11px] leading-[14px] text-muted">
-          {"10 Exhaustive\nBases"}
+          {`10 Exhaustive\nBases`}
         </p>
       </div>
 
@@ -99,7 +36,7 @@ export function LegalGroundsTable() {
           </div>
 
           <div className="divide-y divide-line/40">
-            {grounds.map((ground) => (
+            {law.grounds.map((ground) => (
               <div
                 key={ground.numeral}
                 className={`grid ${columns} items-center`}
